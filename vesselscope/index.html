@@ -76,73 +76,73 @@
 </head>
 <body>
     <h1>VesselScope Privacy Policy</h1>
-    <p class="subtitle">Effective Date: March 30, 2026</p>
+    <p class="subtitle">Effective Date: December 20, 2026</p>
 
     <h2>Overview</h2>
-    <p>VesselScope is a marine vessel tracking app developed by PDXT, LLC. We respect your privacy. This policy describes what data the app accesses, how it is used, and what is shared with third parties.</p>
-    <p><strong>We do not collect, store, or transmit any personal data to PDXT, LLC servers.</strong> VesselScope contains no advertising, no user accounts, and no telemetry beyond the anonymous analytics described below.</p>
+    <p>VesselScope is a marine vessel tracking app developed by PDXT, LLC. This policy describes what data the app uses, how it is used, and what is shared with third parties.</p>
+    <p>We do not collect, store, or transmit any personal data to PDXT, LLC servers. VesselScope has no advertising and no user accounts. The only analytics are the anonymous usage statistics described below.</p>
 
     <h2>Data Used on Your Device</h2>
-    <p>The following data is processed locally on your device and is never sent to PDXT, LLC:</p>
+    <p>The following data is processed on your device and is never sent to PDXT, LLC:</p>
     <ul>
-        <li><strong>Location (When In Use / Always):</strong> Your device coordinates are used to query for nearby vessels and to display your position on the map. If you enable background proximity alerts, the app requests "Always" location permission to continue monitoring traffic while backgrounded. Location data is not stored persistently.</li>
-        <li><strong>API Credentials:</strong> If you use the AISStream.io marine data source, your API key is stored securely in the device keychain. It is never transmitted to PDXT, LLC.</li>
-        <li><strong>App Preferences:</strong> Settings such as your selected data sources, filter criteria, proximity alert configuration, map zoom level, and API usage counters are stored locally on your device.</li>
-        <li><strong>Vessel Cache:</strong> Recently fetched vessel data is temporarily cached in memory (30 seconds) and on disk (5 minutes) to reduce network requests. Cached data is automatically deleted when it expires.</li>
+        <li><strong>Location (When In Use / Always):</strong> Your location is used to show your position on the map and, unless you turn on "Alert on Map Center", to measure how close vessels are for proximity alerts. If you enable background proximity alerts, the app asks for "Always" location permission so it can keep checking for nearby vessels while in the background. Your location is not stored or logged.</li>
+        <li><strong>Map Position:</strong> The last map center is saved on your device so the map reopens where you left it, and is used for alerts when "Alert on Map Center" is on.</li>
+        <li><strong>WSDOT Access Code:</strong> If you enter a Washington State Ferries access code, it is stored in the device keychain and sent only to WSDOT.</li>
+        <li><strong>App Preferences:</strong> Settings such as filters, proximity alert options, and display choices are stored on your device.</li>
+        <li><strong>Vessel Data:</strong> Vessel positions, names, and sizes are held in memory while the app runs and are not saved. Vessels you have already been alerted about are remembered in memory for 30 minutes to avoid repeat alerts.</li>
     </ul>
 
     <h2>Analytics</h2>
-    <p>VesselScope uses Google Firebase Analytics to collect anonymous, aggregated usage data. This helps us understand how the app is used and improve the experience. Firebase Analytics may collect:</p>
+    <p>App Store builds of VesselScope use Google Firebase Analytics to collect anonymous, aggregated usage data that helps us improve the app. Firebase Analytics may collect:</p>
     <ul>
         <li><strong>Device Information:</strong> Device model, operating system version, and app version.</li>
         <li><strong>Usage Data:</strong> App opens, screen views, and general interaction patterns.</li>
-        <li><strong>Anonymous Identifiers:</strong> A random device identifier for aggregation (not linked to your identity).</li>
+        <li><strong>Anonymous Identifiers:</strong> A random app instance identifier used for aggregation, not linked to your identity.</li>
     </ul>
-    <p>Firebase Analytics does <strong>not</strong> collect your location, API keys, vessel data, or any personally identifiable information. No advertising identifiers are used. You can learn more about how Google handles this data in <a href="https://firebase.google.com/support/privacy">Firebase's Privacy Documentation</a>.</p>
+    <p>We do not send your precise location, access codes, or vessel data to Firebase, and no advertising identifiers are used. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy documentation</a> for how Google handles this data.</p>
 
     <h2>Third-Party Services</h2>
-
-    <h3 style="font-size: 1.05rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem;">Marine Vessel Data Sources</h3>
-    <p>VesselScope connects to one of two marine vessel data sources, chosen by you:</p>
-    <ul>
-        <li><strong>AISStream.io:</strong> If you select the AISStream.io data source, your device's approximate geographic bounding box is sent via WebSocket to AISStream.io (<code>stream.aisstream.io</code>) to receive real-time vessel positions. Your AISStream API key is included for authentication. No other personal data is transmitted. This communication is subject to <a href="https://aisstream.io">AISStream.io's terms</a>.</li>
-        <li><strong>Local AIS Receiver:</strong> If you select a local AIS receiver, VesselScope connects directly to a URL on your local network that you configure. No data leaves your local network and no third-party services are contacted.</li>
-    </ul>
-
-    <h3 style="font-size: 1.05rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: 0.5rem;">Washington State Ferries</h3>
-    <p>VesselScope may connect to the Washington State Department of Transportation (WSDOT) Ferries API to display ferry locations and schedules. Only publicly available ferry data is retrieved. No personal data is transmitted in these requests.</p>
+    <h3>Open Waters AIS</h3>
+    <p>Vessel positions come from <a href="https://openwaters.io/ais/">Open Waters</a> (ais.openwaters.io). To get vessels for the area you are viewing, the app sends Open Waters the map area as a latitude/longitude box, both over a live WebSocket stream and in snapshot requests. When proximity alerts run in the background, the box is centered on your location or, with "Alert on Map Center" on, on the last map position. No account, key, or other personal data is sent. This communication is subject to Open Waters' terms.</p>
+    <h3>Local AIS Receiver</h3>
+    <p>If you choose a local AIS receiver instead, VesselScope connects only to the address on your local network that you configure, and no third-party service is contacted for vessel data.</p>
+    <h3>Washington State Ferries</h3>
+    <p>VesselScope can connect to the Washington State Department of Transportation (WSDOT) Ferries API to show ferry locations. Only public ferry data is retrieved, using your access code if you provided one. No other personal data is sent.</p>
+    <h3>App Store Purchases</h3>
+    <p>Any subscriptions or purchases are handled by Apple through the App Store. PDXT, LLC does not receive your payment details.</p>
 
     <h2>Data Sharing</h2>
-    <p>We do not sell, rent, share, or transfer any user data to third parties for advertising, marketing, or any other purpose. The only network communication is between your device and the data sources you configure, plus anonymous analytics as described above.</p>
+    <p>We do not sell, rent, share, or transfer any user data to third parties for advertising, marketing, or any other purpose. The app's network traffic is limited to the vessel data sources above, Apple's App Store services, and the anonymous analytics described above.</p>
 
     <h2>Data Retention</h2>
-    <p>VesselScope does not store any data on PDXT servers. All data resides on your device:</p>
+    <p>PDXT, LLC does not store any of your data on its own servers. On your device:</p>
     <ul>
-        <li>Memory cache: cleared after 30 seconds</li>
-        <li>Disk cache: cleared after 5 minutes</li>
-        <li>Preferences and settings: persist until you delete the app</li>
-        <li>API keys: stored in the device keychain until you delete the app</li>
+        <li>Vessel data: kept in memory only, cleared when the app closes</li>
+        <li>Preferences and last map position: kept until you delete the app</li>
+        <li>WSDOT access code: kept in the device keychain until you remove it or delete the app</li>
     </ul>
-    <p>Anonymous analytics data collected by Firebase is retained according to <a href="https://firebase.google.com/support/privacy">Google's data retention policies</a>.</p>
+    <p>Anonymous analytics data collected by Firebase is retained according to Google's data retention policies.</p>
 
-    <h2>Your Rights</h2>
-    <p>Since all personal data remains on your device, you have full control:</p>
+    <h2>Your Choices</h2>
     <ul>
-        <li>Revoke location permission at any time in iOS Settings</li>
+        <li>Change or revoke location permission at any time in iOS Settings</li>
+        <li>Turn background proximity alerts off in the app</li>
         <li>Delete all stored data by deleting the app</li>
-        <li>Clear the vessel cache from within the app</li>
     </ul>
 
     <h2>Children's Privacy</h2>
-    <p>VesselScope does not knowingly collect any personal information from children under 13. The app does not collect personal information from any user.</p>
+    <p>VesselScope does not knowingly collect personal information from children under 13, or from any user.</p>
 
     <h2>Changes to This Policy</h2>
-    <p>We may update this policy from time to time. Changes will be reflected by updating the effective date above.</p>
+    <p>We may update this policy from time to time. Changes will be shown by updating the effective date above.</p>
 
-    <h2 id="contact">Contact</h2>
-    <p>If you have questions about this privacy policy or need support with VesselScope, contact us at:<br>
-    <strong>PDXT, LLC</strong><br>
+    <h2>Contact</h2>
+    <p>If you have questions about this privacy policy or need support with VesselScope, contact us at:</p>
+    <p><strong>PDXT, LLC</strong><br>
     <a href="mailto:privacy@pdxt.com">privacy@pdxt.com</a></p>
+
+    <h2>Data Attribution</h2>
+    <p>Vessel data is provided by <a href="https://openwaters.io/ais/">Open Waters AIS</a>. Ferry data is provided by the Washington State Department of Transportation.</p>
 
     <div class="footer">
         <p>&copy; 2026 PDXT, LLC. This page is hosted on <a href="https://pages.github.com">GitHub Pages</a>.</p>
